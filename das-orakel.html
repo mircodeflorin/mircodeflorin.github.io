@@ -578,6 +578,14 @@
             letter-spacing: 1px;
         }
 
+        .audio-embed {
+            width: 100%;
+            margin-top: 0.5rem;
+            border-radius: 4px;
+            outline: none;
+            filter: drop-shadow(0 0 8px rgba(32, 178, 170, 0.2));
+        }
+
         .audio-player {
             display: flex;
             align-items: center;
@@ -1161,15 +1169,11 @@
                 <p class="audio-desc">
                     Andreas öffnet die verborgene Kammer unter Wilhelms Werkstatt und steht zum ersten Mal vor dem geheimnisvollen Automaten. Im leeren Kristallsockel beginnt etwas zu funkeln...
                 </p>
-                <div class="audio-release">📅 Release: 01. August 2026</div>
-                <div class="audio-player">
-                    <button class="play-btn" aria-label="Play">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                    </button>
-                    <div class="waveform" id="waveform1"></div>
-                </div>
+                <div class="audio-release">🎧 Jetzt reinhören</div>
+                <audio class="audio-embed" controls preload="none">
+                    <source src="Die_verborgene_Kammer.mp3" type="audio/mpeg">
+                    Ihr Browser unterstützt das Audio-Element nicht.
+                </audio>
             </div>
 
             <div class="audio-card">
@@ -1214,9 +1218,9 @@
         <p class="section-subtitle">Sichere dir ein signiertes Exemplar</p>
         
         <div class="contest-content">
-            <div class="contest-prize">🎁 3x signierte Erstausgabe</div>
+            <div class="contest-prize">🎁 2x signierte Exemplare</div>
             <p class="contest-text">
-                Gewinne eines von drei signierten Exemplaren von "Das Orakel des Uhrmachers"! 
+                Gewinne eines von zwei signierten Exemplaren von "Das Orakel des Uhrmachers"! 
                 Folge mir auf Social Media, kommentiere den Gewinnspiel-Post und teile, was dich an der Story fasziniert.
             </p>
             
@@ -1578,7 +1582,6 @@
         }
 
         // Create waveforms for all audio cards
-        createWaveform('waveform1');
         createWaveform('waveform2');
         createWaveform('waveform3');
 
