@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DER ZEITZEUGE – Ein Mystery-Thriller von Mirco Deflorin</title>
-    <meta name="description" content="Zeit ist keine Konstante. Sie ist formbar, beeinflussbar – und tödlich. DER ZEITZEUGE - Ein Mystery-Thriller aus Hamburg. Release: 2026">
+    <title>Der Zeitzeuge. Mystery-Thriller von Mirco Deflorin</title>
+    <meta name="description" content="Wenn die Zeit zum Feind wird. Der neue Mystery-Thriller von Mirco Deflorin, spielt in Hamburg. Ab 14. Januar 2027 auf Amazon.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
+        /* Farben passend zum Cover: Schwarz, Schiefergrau, Crème und das Rot des Buchrückens */
         :root {
-            --black: #000000;
-            --dark-gray: #0a0a0a;
-            --deep-gray: #121212;
-            --charcoal: #1a1a1a;
-            --gold: #d4af37;
-            --gold-dark: #b8962e;
-            --gold-glow: #ffd700;
-            --white: #ffffff;
-            --gray: #8a8a8a;
-            --light-gray: #b8b8b8;
-            --red-accent: #8b0000;
+            --black: #08080a;
+            --slate-dark: #101114;
+            --slate: #1b1d22;
+            --slate-light: #34373f;
+            --cream: #f4f0e6;
+            --stone: #c2b9a3;
+            --red: #ab1a27;
+            --red-bright: #c92334;
+            --text: #c3c4c9;
+            --muted: #93959d;
         }
 
         * {
@@ -31,18 +31,25 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 4rem;
         }
 
         body {
             font-family: 'Source Sans 3', sans-serif;
-            background: linear-gradient(180deg, var(--black) 0%, var(--dark-gray) 50%, var(--deep-gray) 100%);
-            color: var(--white);
+            background: linear-gradient(180deg, var(--black) 0%, var(--slate-dark) 50%, var(--slate) 100%);
+            color: var(--cream);
             line-height: 1.7;
             min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* Particle Background - Clock-themed */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--cream);
+            outline-offset: 4px;
+        }
+
+        /* Partikel und schwebende Uhren im Hintergrund */
         .particles {
             position: fixed;
             top: 0;
@@ -58,11 +65,15 @@
             position: absolute;
             width: 3px;
             height: 3px;
-            background: var(--gold);
+            background: var(--stone);
             border-radius: 50%;
             opacity: 0;
             animation: float 20s infinite;
-            box-shadow: 0 0 8px var(--gold-glow), 0 0 15px var(--gold-glow);
+        }
+
+        .particle.red {
+            background: var(--red-bright);
+            box-shadow: 0 0 8px var(--red-bright);
         }
 
         @keyframes float {
@@ -72,21 +83,24 @@
             100% { transform: translateY(-100vh) scale(1); opacity: 0; }
         }
 
-        /* Clock particle variation */
         .clock-particle {
             position: absolute;
-            font-size: 20px;
-            color: var(--gold);
+            color: var(--stone);
             opacity: 0;
             animation: clockFloat 25s infinite;
-            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .clock-particle svg {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
         @keyframes clockFloat {
             0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.3; }
-            90% { opacity: 0.3; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+            10% { opacity: 0.22; }
+            90% { opacity: 0.22; }
+            100% { transform: translateY(-100vh) rotate(-360deg); opacity: 0; }
         }
 
         /* Navigation */
@@ -94,22 +108,22 @@
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 1.5rem 5%;
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+            background: rgba(8, 8, 10, 0.82);
             backdrop-filter: blur(10px);
         }
 
         .logo {
-            font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 4px;
-            color: var(--gold);
-            text-shadow: 0 0 20px var(--gold-glow);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            line-height: 1;
+            color: var(--cream);
+            white-space: nowrap;
         }
 
         .nav-links {
@@ -118,35 +132,38 @@
         }
 
         .nav-links a {
-            color: var(--light-gray);
+            color: var(--text);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             letter-spacing: 1px;
             text-transform: uppercase;
+            border-bottom: 2px solid transparent;
             transition: all 0.3s ease;
         }
 
         .nav-links a:hover {
-            color: var(--gold);
-            text-shadow: 0 0 10px var(--gold-glow);
+            color: var(--cream);
+            border-bottom-color: var(--red-bright);
         }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 8rem 5% 4rem;
+            padding: 5rem 5% 3rem;
             position: relative;
             z-index: 1;
+            overflow-x: clip;
         }
 
         .hero-content {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.1fr 1fr;
             gap: 4rem;
-            max-width: 1400px;
+            width: 100%;
+            max-width: 1200px;
             align-items: center;
         }
 
@@ -159,105 +176,103 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .hero-subtitle {
-            font-size: 1.1rem;
-            color: var(--gray);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 0.5rem;
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            line-height: 0.86;
+            color: var(--cream);
         }
 
-        .hero-title {
-            font-family: 'Cinzel', serif;
-            font-size: clamp(4rem, 10vw, 7rem);
-            font-weight: 700;
-            letter-spacing: 8px;
-            line-height: 0.95;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(180deg, var(--white) 0%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-title .der {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            letter-spacing: 0.35em;
+            line-height: 1;
+            color: var(--stone);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-title .gross {
+            font-size: clamp(6rem, min(14vw, 18vh), 11rem);
+            letter-spacing: 0.01em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+            color: var(--cream);
+            margin-top: 0.8rem;
         }
 
         .tagline {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             font-weight: 300;
-            color: var(--light-gray);
-            margin: 2rem 0;
-            max-width: 500px;
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .tagline span {
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        /* Time symbol */
-        .time-symbol {
-            font-size: 5rem;
-            color: var(--gold);
-            text-shadow: 0 0 30px var(--gold-glow);
-            margin: 1rem 0;
-            animation: clockPulse 3s infinite;
-        }
-
-        @keyframes clockPulse {
-            0%, 100% { opacity: 0.7; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
+            color: var(--text);
+            margin: 1rem 0 0;
+            max-width: 460px;
         }
 
         /* Countdown */
         .countdown-container {
-            margin: 2.5rem 0;
-            padding: 2rem 2.5rem;
-            background: rgba(212, 175, 55, 0.08);
-            border: 2px solid rgba(212, 175, 55, 0.3);
+            margin-top: 1.8rem;
+            padding: 1.2rem 2rem;
+            background: rgba(27, 29, 34, 0.72);
+            border: 1px solid var(--slate-light);
             border-radius: 8px;
             display: inline-block;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
         }
 
         .countdown-label {
-            font-size: 0.85rem;
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--cream);
         }
 
         .countdown {
             display: flex;
             gap: 2rem;
+            margin-top: 0.9rem;
         }
 
         .countdown-unit {
             text-align: center;
+            min-width: 3.6rem;
         }
 
         .countdown-number {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 3.5rem;
-            color: var(--gold);
-            text-shadow: 0 0 25px var(--gold-glow);
+            color: var(--cream);
             line-height: 1;
         }
 
         .countdown-text {
-            font-size: 0.75rem;
-            color: var(--gray);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 0.3rem;
+            font-size: 0.9rem;
+            color: var(--muted);
         }
 
-        /* Book Cover */
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Buchcover */
         .book-cover-container {
+            position: relative;
             perspective: 1000px;
+            text-align: center;
             animation: fadeInRight 1s ease-out 0.3s both;
+        }
+
+        /* Licht hinter dem Buch, damit sich das schwarze Cover vom Hintergrund abhebt */
+        .book-cover-container::before {
+            content: '';
+            position: absolute;
+            inset: -12% -18%;
+            background: radial-gradient(closest-side, rgba(128, 135, 154, 0.6) 0%, rgba(96, 102, 118, 0.3) 55%, transparent 100%);
+            z-index: -1;
         }
 
         @keyframes fadeInRight {
@@ -266,56 +281,51 @@
         }
 
         .book-cover {
-            width: 100%;
-            max-width: 450px;
+            max-width: 100%;
+            max-height: min(78vh, 720px);
+            width: auto;
             height: auto;
-            border-radius: 8px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 
-                        0 0 40px rgba(212, 175, 55, 0.2);
+            filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.75));
             transition: transform 0.5s ease;
         }
 
         .book-cover:hover {
-            transform: rotateY(5deg) rotateX(-5deg) translateZ(20px);
+            transform: rotateY(5deg) rotateX(-3deg) translateZ(20px);
         }
 
-        /* Section styling */
+        /* Abschnitte */
         section {
-            padding: 6rem 5%;
+            padding: 5rem 5%;
             position: relative;
             z-index: 1;
         }
 
         .section-title {
-            font-family: 'Cinzel', serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 1px;
             text-align: center;
-            margin-bottom: 1rem;
-            background: linear-gradient(180deg, var(--white) 0%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 4px;
+            margin-bottom: 0.8rem;
+            color: var(--cream);
         }
 
         .section-subtitle {
             text-align: center;
-            color: var(--gray);
-            font-size: 1.1rem;
-            margin-bottom: 4rem;
+            color: var(--stone);
+            font-size: 1.2rem;
+            margin: 0 auto 3.5rem;
             max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
         }
 
-        /* Story Section */
+        /* Geschichte */
         .story-content {
             max-width: 900px;
             margin: 0 auto;
             padding: 3rem;
-            background: rgba(26, 26, 26, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(27, 29, 34, 0.65);
+            border: 1px solid var(--slate-light);
             border-radius: 12px;
             backdrop-filter: blur(10px);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -323,8 +333,8 @@
 
         .story-content p {
             font-size: 1.2rem;
-            line-height: 1.9;
-            color: var(--light-gray);
+            line-height: 1.8;
+            color: var(--text);
             margin-bottom: 1.5rem;
         }
 
@@ -333,165 +343,30 @@
         }
 
         .story-highlight {
-            color: var(--gold);
+            color: var(--cream);
             font-weight: 600;
         }
 
-        /* Audio samples */
-        .audio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .audio-card {
-            background: rgba(26, 26, 26, 0.7);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 12px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .audio-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--gold);
-            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
-        }
-
-        .audio-number {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 3rem;
-            color: var(--gold);
-            text-shadow: 0 0 20px var(--gold-glow);
-            margin-bottom: 0.5rem;
-        }
-
-        .audio-date {
-            font-size: 0.9rem;
-            color: var(--gray);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .audio-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--white);
-            margin-bottom: 1rem;
-        }
-
-        .waveform {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            height: 60px;
-            margin: 1.5rem 0;
-        }
-
-        .wave-bar {
-            width: 4px;
-            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-            border-radius: 2px;
-            animation: wave 1.5s ease-in-out infinite;
-        }
-
-        @keyframes wave {
-            0%, 100% { height: 10px; opacity: 0.4; }
-            50% { height: 40px; opacity: 1; }
-        }
-
-        .coming-soon {
-            font-size: 0.85rem;
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-align: center;
-        }
-
-        /* Giveaway Section */
-        .giveaway {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(139, 0, 0, 0.1) 100%);
-            border-top: 2px solid rgba(212, 175, 55, 0.3);
-            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .giveaway-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .giveaway-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .giveaway-content h3 {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color: var(--gold);
-            margin-bottom: 1.5rem;
-            text-shadow: 0 0 20px var(--gold-glow);
-        }
-
-        .giveaway-content p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: var(--light-gray);
-            margin-bottom: 2rem;
-        }
-
-        .giveaway-period {
-            font-size: 1rem;
-            color: var(--gray);
-            margin-top: 2rem;
-            font-style: italic;
-        }
-
-        /* Button styles */
+        /* Button, erscheint sobald der Amazon-Link eingetragen ist */
         .btn {
-            padding: 1rem 2.5rem;
-            font-size: 1rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
             display: inline-block;
+            margin-top: 1.2rem;
+            padding: 0.9rem 2rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--cream);
+            background: var(--red);
+            border-radius: 6px;
+            transition: all 0.3s ease;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-            color: var(--black);
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-primary:hover {
+        .btn:hover {
+            background: var(--red-bright);
             transform: translateY(-3px);
-            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
         }
 
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid var(--gold);
-            color: var(--gold);
-        }
-
-        .btn-secondary:hover {
-            background: var(--gold);
-            color: var(--black);
-        }
-
-        /* Author Section */
+        /* Autor */
         .author-content {
             max-width: 1000px;
             margin: 0 auto;
@@ -504,13 +379,12 @@
         .author-image {
             width: 100%;
             border-radius: 8px;
-            border: 2px solid var(--gold);
-            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
         }
 
         .author-bio {
-            color: var(--light-gray);
-            font-size: 1.1rem;
+            color: var(--text);
+            font-size: 1.15rem;
             line-height: 1.8;
         }
 
@@ -519,18 +393,23 @@
         }
 
         .author-name {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color: var(--gold);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            color: var(--cream);
             margin-bottom: 1rem;
         }
 
         /* Footer */
         footer {
+            position: relative;
+            z-index: 1;
             background: var(--black);
             padding: 3rem 5%;
             text-align: center;
-            border-top: 2px solid var(--gold);
+            border-top: 6px solid var(--red);
         }
 
         .social-links {
@@ -541,42 +420,40 @@
         }
 
         .social-link {
-            color: var(--gray);
-            font-size: 1.5rem;
+            color: var(--text);
             transition: all 0.3s ease;
         }
 
         .social-link:hover {
-            color: var(--gold);
+            color: var(--red-bright);
             transform: translateY(-3px);
         }
 
         .footer-links {
             display: flex;
-            gap: 2rem;
+            flex-wrap: wrap;
+            gap: 0.8rem 2rem;
             justify-content: center;
             margin-bottom: 1.5rem;
         }
 
         .footer-links a {
-            color: var(--gray);
+            color: var(--text);
             text-decoration: none;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
             transition: color 0.3s ease;
         }
 
         .footer-links a:hover {
-            color: var(--gold);
+            color: var(--cream);
+            text-decoration: underline;
         }
 
         .copyright {
-            color: var(--gray);
-            font-size: 0.85rem;
+            color: var(--muted);
+            font-size: 0.9rem;
         }
 
-        /* Modal */
+        /* Modals */
         .modal {
             display: none;
             position: fixed;
@@ -584,7 +461,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.88);
             z-index: 9999;
             overflow-y: auto;
             padding: 2rem;
@@ -597,7 +474,7 @@
         }
 
         .modal-content {
-            background: var(--charcoal);
+            background: var(--slate);
             padding: 3rem;
             border-radius: 12px;
             max-width: 800px;
@@ -605,18 +482,20 @@
             max-height: 90vh;
             overflow-y: auto;
             position: relative;
-            border: 2px solid var(--gold);
-            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            border: 1px solid var(--slate-light);
         }
 
         .modal-close {
             position: absolute;
             top: 1rem;
             right: 1rem;
+            width: 44px;
+            height: 44px;
             background: none;
             border: none;
-            color: var(--gold);
+            color: var(--cream);
             font-size: 2rem;
+            line-height: 1;
             cursor: pointer;
             transition: transform 0.3s ease;
         }
@@ -626,47 +505,54 @@
         }
 
         .modal-title {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color: var(--gold);
-            margin-bottom: 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            padding-right: 2.5rem;
         }
 
         .modal-content h3 {
-            color: var(--gold);
+            color: var(--cream);
             margin-top: 2rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.6rem;
         }
 
         .modal-content p {
-            color: var(--light-gray);
+            color: var(--text);
             line-height: 1.8;
             margin-bottom: 1rem;
         }
 
         .modal-content a {
-            color: var(--gold);
-            text-decoration: none;
+            color: var(--cream);
+            text-underline-offset: 3px;
         }
 
-        .modal-content a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive Design */
+        /* Tablet */
         @media (max-width: 968px) {
             .hero-content {
                 grid-template-columns: 1fr;
+                gap: 2.5rem;
                 text-align: center;
             }
 
             .book-cover-container {
                 order: -1;
-                max-width: 350px;
-                margin: 0 auto;
             }
 
-            .countdown-container {
+            .book-cover {
+                max-height: 56vh;
+            }
+
+            .hero-title .der {
+                margin-right: -0.35em;
+            }
+
+            .tagline {
                 margin-left: auto;
                 margin-right: auto;
             }
@@ -676,51 +562,67 @@
                 text-align: center;
             }
 
-            .nav-links {
-                display: none;
+            .author-image {
+                max-width: 320px;
+                margin: 0 auto;
             }
         }
 
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: clamp(2.5rem, 12vw, 4rem);
-                letter-spacing: 4px;
+        /* Handy */
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 1.35rem;
+                letter-spacing: 2px;
             }
 
-            .tagline {
-                font-size: 1.1rem;
+            .nav-links {
+                gap: 1.2rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+            }
+
+            .hero-title .gross {
+                font-size: 31vw;
+            }
+
+            .countdown-container {
+                display: block;
+                padding: 1.3rem 1rem;
             }
 
             .countdown {
-                gap: 1rem;
+                gap: 0.5rem;
+                justify-content: space-around;
             }
 
             .countdown-number {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
             }
 
             section {
                 padding: 4rem 5%;
             }
 
-            .audio-grid {
-                grid-template-columns: 1fr;
+            .story-content {
+                padding: 1.8rem 1.4rem;
+            }
+
+            .modal {
+                padding: 1rem;
+            }
+
+            .modal-content {
+                padding: 2rem 1.4rem;
             }
         }
 
-        /* Loading animation */
-        @keyframes shimmer {
-            0% { background-position: -1000px 0; }
-            100% { background-position: 1000px 0; }
-        }
-
-        .loading {
-            background: linear-gradient(90deg, 
-                transparent 0%, 
-                rgba(212, 175, 55, 0.2) 50%, 
-                transparent 100%);
-            background-size: 1000px 100%;
-            animation: shimmer 2s infinite;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .particles { display: none; }
+            .hero-text, .book-cover-container { animation: none; }
         }
     </style>
 </head>
@@ -733,8 +635,6 @@
         <div class="logo">DER ZEITZEUGE</div>
         <div class="nav-links">
             <a href="#story">Story</a>
-            <a href="#hoerproben">Hörproben</a>
-            <a href="#gewinnspiel">Gewinnspiel</a>
             <a href="#autor">Autor</a>
         </div>
     </nav>
@@ -743,16 +643,19 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <div class="hero-subtitle">Mystery-Thriller</div>
-                <h1 class="hero-title">DER<br>ZEITZEUGE</h1>
-                <div class="time-symbol">🕐</div>
+                <h1 class="hero-title" aria-label="Der Zeitzeuge">
+                    <span class="der">DER</span>
+                    <span class="gross">ZEIT</span>
+                    <span class="gross">ZEUGE</span>
+                </h1>
+                <p class="hero-subtitle">Wenn die Zeit zum Feind wird</p>
                 <p class="tagline">
-                    Zeit ist keine Konstante. Sie ist <span>formbar, beeinflussbar</span> – und tödlich.
+                    Zeit ist keine Konstante. Sie ist formbar, beeinflussbar.<br>Und tödlich.
                 </p>
-                
+
                 <div class="countdown-container">
-                    <div class="countdown-label">Release in:</div>
-                    <div class="countdown">
+                    <div class="countdown-label" id="release-text">Ab 14. Januar 2027 auf Amazon</div>
+                    <div class="countdown" id="countdown">
                         <div class="countdown-unit">
                             <div class="countdown-number" id="days">00</div>
                             <div class="countdown-text">Tage</div>
@@ -770,11 +673,12 @@
                             <div class="countdown-text">Sekunden</div>
                         </div>
                     </div>
+                    <a class="btn" id="amazon-button" href="#" target="_blank" rel="noopener" hidden>Auf Amazon ansehen</a>
                 </div>
             </div>
 
             <div class="book-cover-container">
-                <img src="cover-3D-der-Zeitzeuge.png" alt="Der Zeitzeuge Buchcover" class="book-cover">
+                <img src="cover-3D-der-Zeitzeuge.png" alt="Buchcover: Der Zeitzeuge von Mirco Deflorin, eine zersprungene Taschenuhr an einer Kette" class="book-cover" width="1053" height="1591">
             </div>
         </div>
     </section>
@@ -786,10 +690,10 @@
         
         <div class="story-content">
             <p>
-                <span class="story-highlight">Hauptkommissar Jorik Brenner</span> kann durch Berühren von Gegenständen deren letzten 24 Stunden sehen – aber nur bei Objekten von Tatorten. Eine Gabe, die zur Last wird, als er einen Serienmörder jagt, der die Regeln der Zeit selbst bricht.
+                <span class="story-highlight">Kommissar Jorik Brenner</span> kann durch Berühren die Vergangenheit von Gegenständen sehen, aber nur, wenn starke Gefühle an ihnen haften. Eine Gabe, die zur Last wird, als er einen Serienmörder jagt, der die Regeln der Zeit selbst bricht.
             </p>
             <p>
-                Die Gegenstände zeigen ihm <span class="story-highlight">verschiedene Versionen derselben Morde</span>. Unmöglich. Und doch real. Jemand experimentiert mit Zeit und Tod – und Brenner wird selbst zur Zielscheibe.
+                Die Gegenstände zeigen ihm <span class="story-highlight">verschiedene Versionen derselben Morde</span>. Unmöglich. Und doch real. Jemand experimentiert mit Zeit und Tod, und Brenner wird selbst zur Zielscheibe.
             </p>
             <p>
                 Im herbstlichen Hamburg, wo Nebel von der Elbe aufsteigt und die Speicherstadt ihre Geheimnisse bewahrt, beginnt eine Jagd gegen die Zeit. Denn der Täter kennt Brenners Fähigkeit. Und er will ihn als <span class="story-highlight">Zeugen seiner Perfektion</span>.
@@ -800,85 +704,20 @@
         </div>
     </section>
 
-    <!-- Audio Samples Section -->
-    <section id="hoerproben">
-        <h2 class="section-title">Hörproben</h2>
-        <p class="section-subtitle">Tauche ein in die düstere Atmosphäre von Hamburg</p>
-        
-        <div class="audio-grid">
-            <div class="audio-card">
-                <div class="audio-number">01</div>
-                <div class="audio-date">Erscheint: 15. Januar 2026</div>
-                <h3 class="audio-title">Der erste Blick</h3>
-                <div class="waveform" id="waveform-1">
-                    <!-- Waveform bars will be generated by JavaScript -->
-                </div>
-                <div class="coming-soon">Demnächst verfügbar</div>
-            </div>
-
-            <div class="audio-card">
-                <div class="audio-number">02</div>
-                <div class="audio-date">Erscheint: 22. Januar 2026</div>
-                <h3 class="audio-title">Zweifel</h3>
-                <div class="waveform" id="waveform-2">
-                    <!-- Waveform bars will be generated by JavaScript -->
-                </div>
-                <div class="coming-soon">Demnächst verfügbar</div>
-            </div>
-
-            <div class="audio-card">
-                <div class="audio-number">03</div>
-                <div class="audio-date">Erscheint: 29. Januar 2026</div>
-                <h3 class="audio-title">Zeitschleifen</h3>
-                <div class="waveform" id="waveform-3">
-                    <!-- Waveform bars will be generated by JavaScript -->
-                </div>
-                <div class="coming-soon">Demnächst verfügbar</div>
-            </div>
-
-            <div class="audio-card">
-                <div class="audio-number">04</div>
-                <div class="audio-date">Erscheint: 05. Februar 2026</div>
-                <h3 class="audio-title">Die Konfrontation</h3>
-                <div class="waveform" id="waveform-4">
-                    <!-- Waveform bars will be generated by JavaScript -->
-                </div>
-                <div class="coming-soon">Demnächst verfügbar</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Giveaway Section -->
-    <section id="gewinnspiel" class="giveaway">
-        <div class="giveaway-content">
-            <div class="giveaway-icon">🎁</div>
-            <h3>Grosses Gewinnspiel</h3>
-            <p>
-                Gewinne ein <strong>signiertes Exemplar</strong> von "Der Zeitzeuge" zusammen mit exklusivem Merchandise!
-            </p>
-            <p>
-                Folge mir auf Social Media und halte Ausschau nach dem Gewinnspiel-Post. 
-                Die Teilnahme ist ganz einfach und kostenlos.
-            </p>
-            <a href="#footer" class="btn btn-primary">Zu den Social Media Links</a>
-            <p class="giveaway-period">Gewinnspiel-Zeitraum: 01.01.2026 - 28.02.2026</p>
-        </div>
-    </section>
-
     <!-- Author Section -->
     <section id="autor">
         <h2 class="section-title">Über den Autor</h2>
-        <p class="section-subtitle">Mirco Deflorin – Zwischen Realität und Fantasie</p>
+        <p class="section-subtitle">Zwischen Realität und Fantasie</p>
         
         <div class="author-content">
             <img src="Autorenphoto_Mirco-Deflorin.jpeg" alt="Mirco Deflorin" class="author-image">
             <div class="author-bio">
                 <h3 class="author-name">Mirco Deflorin</h3>
                 <p>
-                    Mirco Deflorin ist Peer-/Genesungsbegleiter bei der Invalidenversicherung IV in der Schweiz und lebt in Sargans. Seine Leidenschaft gilt dem Schreiben von Mystery-Thrillern, die das Übernatürliche mit psychologischer Tiefe verbinden.
+                    Mirco Deflorin ist Peer-/Genesungsbegleiter bei der Invalidenversicherung IV in der Schweiz und lebt in Bad Ragaz. Seine Leidenschaft gilt dem Schreiben von Mystery-Thrillern, die das Übernatürliche mit psychologischer Tiefe verbinden.
                 </p>
                 <p>
-                    "Der Zeitzeuge" ist sein neuestes Werk – ein düsterer Thriller, der die Grenzen zwischen Realität und Unmöglichem verschwimmen lässt. Mit Hilfe modernster KI-Technologie erschafft er Geschichten, die den Leser fesseln und zum Nachdenken anregen.
+                    „Der Zeitzeuge“ ist sein neuestes Werk, ein düsterer Thriller, der die Grenzen zwischen Realität und Unmöglichem verschwimmen lässt. Seine Geschichten fesseln und regen zum Nachdenken an.
                 </p>
                 <p>
                     Wenn er nicht gerade an seinem nächsten Roman arbeitet, unterstützt er Menschen auf ihrem Weg zur Genesung und findet Inspiration in den mystischen Landschaften der Schweizer Alpen.
@@ -890,22 +729,22 @@
     <!-- Footer -->
     <footer id="footer">
         <div class="social-links">
-            <a href="https://www.instagram.com/mirco.deflorin/" class="social-link" title="Instagram" target="_blank">
+            <a href="https://www.instagram.com/_mircodeflorinautor_/" class="social-link" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
             </a>
-            <a href="https://www.facebook.com/mirco.deflorin/" class="social-link" title="Facebook" target="_blank">
+            <a href="https://www.facebook.com/profile.php?id=61573549633041" class="social-link" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                 </svg>
             </a>
-            <a href="https://www.tiktok.com/@mirco.deflorin" class="social-link" title="TikTok" target="_blank">
+            <a href="https://www.tiktok.com/@mirco.deflorin" class="social-link" title="TikTok" aria-label="TikTok" target="_blank" rel="noopener">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
                 </svg>
             </a>
-            <a href="https://www.linkedin.com/in/mirco-deflorin-862a79318/" class="social-link" title="LinkedIn" target="_blank">
+            <a href="https://www.linkedin.com/in/mirco-deflorin-862a79318/" class="social-link" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/>
                 </svg>
@@ -918,20 +757,20 @@
             <a href="mailto:mirco.deflorin@gmail.com">Kontakt</a>
         </div>
 
-        <p class="copyright">© 2026 Mirco Deflorin. Alle Rechte vorbehalten.</p>
+        <p class="copyright">© <span id="year">2026</span> Mirco Deflorin. Alle Rechte vorbehalten.</p>
     </footer>
 
     <!-- Impressum Modal -->
     <div id="impressum-modal" class="modal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('impressum')">×</button>
+            <button class="modal-close" aria-label="Schliessen" onclick="closeModal('impressum')">×</button>
             <h2 class="modal-title">Impressum</h2>
             
-            <h3>Angaben gemäss § 5 TMG</h3>
+            <h3>Angaben gemäss § 5 DDG</h3>
             <p>
                 <strong>Mirco Deflorin</strong><br>
-                Neue Wangserstrasse 9<br>
-                7320 Sargans<br>
+                Pizolstrasse 29<br>
+                7310 Bad Ragaz<br>
                 Schweiz
             </p>
             
@@ -943,8 +782,8 @@
             <h3>Verantwortlich für den Inhalt</h3>
             <p>
                 Mirco Deflorin<br>
-                Neue Wangserstrasse 9<br>
-                7320 Sargans
+                Pizolstrasse 29<br>
+                7310 Bad Ragaz
             </p>
             
             <h3>Haftungsausschluss</h3>
@@ -967,7 +806,7 @@
     <!-- Datenschutz Modal -->
     <div id="datenschutz-modal" class="modal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('datenschutz')">×</button>
+            <button class="modal-close" aria-label="Schliessen" onclick="closeModal('datenschutz')">×</button>
             <h2 class="modal-title">Datenschutzerklärung</h2>
             
             <h3>Grundsatz</h3>
@@ -980,23 +819,9 @@
                 Diese Website erhebt grundsätzlich <strong>keine personenbezogenen Daten</strong> von Besuchern. Es werden keine Cookies gesetzt, keine Tracking-Tools verwendet und keine Analyse-Software eingesetzt.
             </p>
             
-            <h3>Gewinnspiele</h3>
+            <h3>Schriftarten</h3>
             <p>
-                Bei der Teilnahme an Gewinnspielen auf Social-Media-Plattformen (Instagram, Facebook, LinkedIn, TikTok) werden folgende Daten erfasst:
-            </p>
-            <p>
-                • Name/Username<br>
-                • E-Mail-Adresse oder Postadresse (nur bei Gewinnern)<br>
-                • Kommentar zum Gewinnspiel
-            </p>
-            <p>
-                <strong>Verwendung:</strong> Diese Daten werden ausschliesslich zur Durchführung des Gewinnspiels und zur Kontaktaufnahme mit den Gewinnern verwendet.
-            </p>
-            <p>
-                <strong>Löschung:</strong> Alle erhobenen Daten werden unmittelbar nach Abschluss des Gewinnspiels und Versand der Gewinne vollständig gelöscht.
-            </p>
-            <p>
-                <strong>Weitergabe:</strong> Ihre Daten werden nicht an Dritte weitergegeben.
+                Diese Website lädt ihre Schriftarten von Google Fonts. Dabei wird Ihre IP-Adresse an Google übermittelt.
             </p>
             
             <h3>E-Mail-Kontakt</h3>
@@ -1031,86 +856,86 @@
             </p>
             
             <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--gray);">
-                Stand: Dezember 2025
+                Stand: Dezember 2026
             </p>
         </div>
     </div>
 
     <script>
-        // Particle Animation with Clock symbols
+        // ===== HIER ANPASSEN =====
+        // Release-Datum des Buches
+        const RELEASE = new Date('2027-01-14T00:00:00');
+        // Amazon-Link zwischen die Anführungszeichen einfügen, dann erscheint der Button automatisch
+        const AMAZON_LINK = '';
+        // =========================
+
+        // Partikel und schwebende Uhren
         function createParticles() {
             const container = document.getElementById('particles');
-            
-            // Regular particles
+
             for (let i = 0; i < 40; i++) {
                 const particle = document.createElement('div');
-                particle.className = 'particle';
+                particle.className = i % 5 === 0 ? 'particle red' : 'particle';
                 particle.style.left = Math.random() * 100 + '%';
                 particle.style.animationDelay = Math.random() * 20 + 's';
                 particle.style.animationDuration = (15 + Math.random() * 10) + 's';
                 container.appendChild(particle);
             }
-            
-            // Clock particles
-            const clockSymbols = ['🕐', '🕑', '🕒', '🕓', '🕔', '🕕', '🕖', '🕗', '🕘', '🕙', '🕚', '🕛'];
+
             for (let i = 0; i < 8; i++) {
-                const clockParticle = document.createElement('div');
-                clockParticle.className = 'clock-particle';
-                clockParticle.textContent = clockSymbols[Math.floor(Math.random() * clockSymbols.length)];
-                clockParticle.style.left = Math.random() * 100 + '%';
-                clockParticle.style.animationDelay = Math.random() * 25 + 's';
-                clockParticle.style.animationDuration = (20 + Math.random() * 10) + 's';
-                container.appendChild(clockParticle);
+                const clock = document.createElement('div');
+                const size = 26 + Math.random() * 30;
+                const hour = Math.random() * 360;
+                const minute = Math.random() * 360;
+                clock.className = 'clock-particle';
+                clock.style.width = size + 'px';
+                clock.style.height = size + 'px';
+                clock.style.left = Math.random() * 96 + '%';
+                clock.style.animationDelay = Math.random() * 25 + 's';
+                clock.style.animationDuration = (20 + Math.random() * 10) + 's';
+                clock.innerHTML =
+                    '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+                    '<circle cx="20" cy="20" r="17"/>' +
+                    '<path d="M20 6v3M34 20h-3M20 34v-3M6 20h3"/>' +
+                    '<path d="M20 20V12" transform="rotate(' + hour + ' 20 20)"/>' +
+                    '<path d="M20 20V8.5" transform="rotate(' + minute + ' 20 20)"/>' +
+                    '</svg>';
+                container.appendChild(clock);
             }
         }
         createParticles();
 
-        // Countdown Timer - Set to June 1, 2026 as placeholder
+        // Countdown bis zum Release. Danach wechselt der Text automatisch.
         function updateCountdown() {
-            const releaseDate = new Date('2026-06-01T00:00:00').getTime();
-            const now = new Date().getTime();
-            const diff = releaseDate - now;
+            const diff = RELEASE.getTime() - Date.now();
 
-            if (diff > 0) {
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            if (diff <= 0) {
+                document.getElementById('release-text').textContent = 'Jetzt auf Amazon erhältlich';
+                document.getElementById('countdown').hidden = true;
+                clearInterval(countdownTimer);
+                return;
+            }
 
-                document.getElementById('days').textContent = days.toString().padStart(2, '0');
-                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
-            } else {
-                document.getElementById('days').textContent = '00';
-                document.getElementById('hours').textContent = '00';
-                document.getElementById('minutes').textContent = '00';
-                document.getElementById('seconds').textContent = '00';
+            const values = {
+                days: Math.floor(diff / 86400000),
+                hours: Math.floor(diff / 3600000) % 24,
+                minutes: Math.floor(diff / 60000) % 60,
+                seconds: Math.floor(diff / 1000) % 60
+            };
+            for (const id in values) {
+                document.getElementById(id).textContent = String(values[id]).padStart(2, '0');
             }
         }
+        const countdownTimer = setInterval(updateCountdown, 1000);
         updateCountdown();
-        setInterval(updateCountdown, 1000);
 
-        // Waveform Animation
-        function createWaveform(containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            
-            for (let i = 0; i < 25; i++) {
-                const bar = document.createElement('div');
-                bar.className = 'wave-bar';
-                const height = (8 + Math.random() * 32);
-                bar.style.height = height + 'px';
-                bar.style.animationDelay = (Math.random() * 1.5) + 's';
-                container.appendChild(bar);
-            }
+        if (AMAZON_LINK) {
+            const button = document.getElementById('amazon-button');
+            button.href = AMAZON_LINK;
+            button.hidden = false;
         }
 
-        // Create waveforms for all audio cards
-        createWaveform('waveform-1');
-        createWaveform('waveform-2');
-        createWaveform('waveform-3');
-        createWaveform('waveform-4');
+        document.getElementById('year').textContent = new Date().getFullYear();
 
         // Modal Functions
         function openModal(type) {
